@@ -30,7 +30,9 @@ from pathlib import Path
 # --------------------------------------------------------------------------
 
 DATA_DIR = Path("/home/john/wholesale-brokers/data")
-SITE_DIR = Path("/home/john/wholesale-brokers/site")
+# GitHub Pages only serves from the repo root or /docs, so the generated site
+# lives in docs/. Everything here is regenerated - never hand-edit it.
+SITE_DIR = Path("/home/john/wholesale-brokers/docs")
 PHOTO_ROOT = Path("/home/john/Pictures/cars")
 
 # Read the live domain from data/site_url.txt so the domain can change without

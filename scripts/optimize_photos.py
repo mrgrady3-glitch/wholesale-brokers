@@ -22,7 +22,7 @@ IMG_EXT = {".jpg", ".jpeg", ".png", ".webp"}
 
 # Both sites consume the same photo set.
 DESTS = [
-    Path("/home/john/wholesale-brokers/site/photos"),
+    Path("/home/john/wholesale-brokers/docs/photos"),
     Path("/home/john/car-marketplace/site/photos"),
 ]
 
