@@ -281,7 +281,11 @@ def absolute_photo(rel_path):
 
 
 def relative_photo(rel_path, prefix):
-    return prefix + "/photos/" + "/".join(
+    # prefix is "" on the homepage and "../" on vehicle pages. Concatenating
+    # prefix + "/photos/" yields "/photos/..." at the root, which resolves to the
+    # DOMAIN root - breaking every image when the site is served from a subpath
+    # such as /wholesale-brokers/ on GitHub Pages. Keep the path relative.
+    return (prefix or "") + "photos/" + "/".join(
         url_quote(segment) for segment in rel_path.split("/")
     )
 
