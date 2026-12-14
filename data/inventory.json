@@ -354,50 +354,5 @@
    "Accident and service history"
   ],
   "_source_notes": "Leather seats, steering wheel controls, and wood trim were confirmed in multiple photos. Sunroof, alloy wheels, fog lights, power windows, and tinted glass appeared in only one photo each, so please confirm those on arrival. Feature items not confirmed for this specific car (climate control, cruise, transmission details, driver assists) are listed for in-person verification."
- },
- {
-  "id": "wb-2019-dodge-grand-caravan",
-  "year": 2019,
-  "make": "Dodge",
-  "model": "Grand Caravan",
-  "trim": "SXT",
-  "body": "Minivan",
-  "price": 8995,
-  "mileage": 159000,
-  "vin": "2C4RDGCG6KR585589",
-  "engine": "3.6L (283 hp)",
-  "transmission": "Automatic",
-  "exterior": "White",
-  "interior": "Black",
-  "fuel": "Gasoline",
-  "features": [
-   "Leather seats",
-   "Third-row seating",
-   "Stow 'n Go seating",
-   "Roof rack",
-   "Touchscreen display",
-   "Bluetooth",
-   "USB port",
-   "7-passenger seating",
-   "Front-wheel drive",
-   "3.6L V6, 283 hp",
-   "Steering wheel controls",
-   "Cruise control",
-   "Alloy wheels",
-   "4 doors"
-  ],
-  "photo_dir": "2019-dodge-grand-caravan-sxt",
-  "description": "2019 Dodge Grand Caravan SXT with a 3.6L V6 and front-wheel drive, shown in photos with leather seats, a touchscreen, a roof rack, and third-row seating. Financing available.",
-  "_verify_in_person": [
-   "Backup camera",
-   "Power sliding side doors",
-   "Remote keyless entry",
-   "Tinted windows",
-   "Single-zone air conditioning",
-   "Rear wiper",
-   "Roof rails (may be same rack already confirmed)",
-   "Leather seat material \u2014 possible aftermarket upgrade, not factory for SXT"
-  ],
-  "_source_notes": "Photos show leather seats, but factory spec for SXT trim was cloth, so the seats may be an aftermarket upgrade; buyers should confirm. Cruise control and alloy wheels appear in only one photo. Backup camera, power sliding doors, and keyless entry are listed on factory specs but are not confirmed in photos or VIN data, so they are not claimed here."
  }
 ]
