@@ -1000,6 +1000,12 @@ def main():
 
     write_text(SITE_DIR / "sitemap.xml", build_sitemap(sitemap_entries, today))
     write_text(SITE_DIR / "robots.txt", build_robots())
+    # GitHub Pages reads docs/CNAME to know which custom domain to serve. The
+    # build wipes docs/, so regenerate it from the configured site URL or the
+    # domain is dropped on every rebuild and the site reverts to github.io.
+    _host = BASE_URL.split("//", 1)[-1].strip("/")
+    if _host and "github.io" not in _host:
+        write_text(SITE_DIR / "CNAME", _host + "\n")
 
     total_files = html_pages + 2 + len(vehicles and [] or []) + photo_count
     total_files = html_pages + 2 + photo_count
