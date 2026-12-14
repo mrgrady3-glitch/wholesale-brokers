@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Photo coming soon">
-  <rect width="800" height="600" fill="#151a20"/>
-  <rect x="12" y="12" width="776" height="576" fill="none" stroke="#232a33" stroke-width="2"/>
-  <text x="400" y="290" fill="#8b949e" font-family="sans-serif" font-size="42" text-anchor="middle">Photo coming soon</text>
-  <text x="400" y="348" fill="#5b636d" font-family="sans-serif" font-size="26" text-anchor="middle">Wholesale Brokers Group</text>
+  <rect width="800" height="600" fill="#16293D"/>
+  <rect x="12" y="12" width="776" height="576" fill="none" stroke="#2A4560" stroke-width="2"/>
+  <text x="400" y="290" fill="#B4C4D4" font-family="sans-serif" font-size="42" text-anchor="middle">Photo coming soon</text>
+  <text x="400" y="348" fill="#B4C4D4" font-family="sans-serif" font-size="26" text-anchor="middle">Wholesale Brokers Group</text>
 </svg>

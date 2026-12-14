@@ -1,0 +1,19 @@
+{
+ "bio": "We've been selling used cars in Fort Pierce for more than 25 years, and we're still at the same lot on S US 1. Our eight vehicles run from $4,995 to $11,900, so they're priced for working families, not showrooms. Financing is available on every car, and Jack will walk you through the paperwork line by line. Come see the cars in person, kick the tires, and take one for a drive before you decide \u2014 call 772-460-9150, Mon\u2013Sat 9am\u20136pm (Saturday until 4pm).",
+ "tagline": "Twenty-five years on US Highway 1",
+ "palette": {
+  "bg": "#0E1A26",
+  "surface": "#16293D",
+  "border": "#2A4560",
+  "ink": "#F1F6FB",
+  "dim": "#B4C4D4",
+  "accent": "#F2A93B",
+  "accent_ink": "#1A1200",
+  "good": "#55C08A"
+ },
+ "why": {
+  "bg": "A deep navy-blue base carries the strongest trust and competence cue in e-commerce colour research, and blue-leaning dark reads as deliberate rather than as flat black or cheap grey. It also lets photos of cars and lot lighting sit on top without the page feeling cold.",
+  "accent": "One warm amber is the only saturated colour on the page, reserved for prices and the call button, so the eye lands on 'call Jack' instead of on decoration. Amber signals warmth and action without the arousal and anxiety that red creates at the moment of purchase, so no red is used for prices or buttons.",
+  "overall": "Every text colour is high-contrast against the blue base \u2014 near-white ink for headlines and body, a light blue-grey for secondary details \u2014 because low contrast reads as cheap and untrustworthy. Surfaces are lifted just one step from the background with a thin blue border to separate cards (each vehicle, financing note) without harsh lines, and green is used only for factual reassurance like 'financing available', never as the main action colour."
+ }
+}

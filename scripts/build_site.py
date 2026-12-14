@@ -345,61 +345,62 @@ CSS = """
 :root{color-scheme:dark;}
 *,*::before,*::after{box-sizing:border-box;}
 html{-webkit-text-size-adjust:100%;}
-body{margin:0;background:#0d1014;color:#e8eaed;line-height:1.55;
+body{margin:0;background:#0E1A26;color:#F1F6FB;line-height:1.55;
      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
-a{color:#7cc4ff;text-decoration:none;}
-a:hover,a:focus{color:#b6dcff;text-decoration:underline;}
+a{color:#F2A93B;text-decoration:none;}
+a:hover,a:focus{color:#F1F6FB;text-decoration:underline;}
 .wrap{max-width:1100px;margin:0 auto;padding:1rem;}
-.skip{position:absolute;left:-9999px;top:0;background:#1f6feb;color:#fff;padding:.6rem 1rem;z-index:10;}
+.skip{position:absolute;left:-9999px;top:0;background:#F2A93B;color:#fff;padding:.6rem 1rem;z-index:10;}
 .skip:focus{left:0;}
-header.site{background:#11151a;border-bottom:1px solid #232a33;padding:1.25rem 0 1.5rem;}
+header.site{background:#0E1A26;border-bottom:1px solid #2A4560;padding:1.25rem 0 1.5rem;}
 header.site h1{margin:.15rem 0 .5rem;font-size:1.65rem;line-height:1.2;}
-.eyebrow{margin:0;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#8b949e;}
-.blurb{margin:.35rem 0 1rem;color:#c9d1d9;max-width:62ch;}
+.eyebrow{margin:0;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#B4C4D4;}
+.blurb{margin:.35rem 0 1rem;color:#F1F6FB;max-width:62ch;}
+.tagline{margin:0 0 .6rem;color:#F2A93B;font-size:1.02rem;letter-spacing:.3px;font-weight:600;}
 .facts{list-style:none;margin:.5rem 0 1rem;padding:0;display:grid;gap:.35rem;}
-.facts li{color:#c9d1d9;}
-.facts strong{color:#8b949e;font-weight:600;margin-right:.35rem;}
-.btn{display:inline-block;background:#1f6feb;color:#fff;padding:.6rem 1rem;border-radius:8px;
+.facts li{color:#F1F6FB;}
+.facts strong{color:#B4C4D4;font-weight:600;margin-right:.35rem;}
+.btn{display:inline-block;background:#F2A93B;color:#fff;padding:.6rem 1rem;border-radius:8px;
      font-weight:600;margin:.35rem .4rem .35rem 0;border:1px solid transparent;}
-.btn:hover,.btn:focus{background:#2f7ff5;color:#fff;text-decoration:none;}
-.btn.alt{background:#2b3340;color:#e8eaed;}
-.btn.alt:hover,.btn.alt:focus{background:#3a4453;color:#fff;}
+.btn:hover,.btn:focus{background:#F2A93B;color:#fff;text-decoration:none;}
+.btn.alt{background:#2A4560;color:#F1F6FB;}
+.btn.alt:hover,.btn.alt:focus{background:#2A4560;color:#fff;}
 h2{font-size:1.2rem;margin:1.75rem 0 .6rem;}
-.muted{color:#8b949e;}
+.muted{color:#B4C4D4;}
 .grid{list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:1fr;}
 @media (min-width:560px){.grid{grid-template-columns:repeat(2,1fr);}}
 @media (min-width:900px){.grid{grid-template-columns:repeat(3,1fr);}}
-.card{background:#151a20;border:1px solid #232a33;border-radius:12px;overflow:hidden;
+.card{background:#16293D;border:1px solid #2A4560;border-radius:12px;overflow:hidden;
       display:flex;flex-direction:column;}
-.card img{width:100%;height:220px;object-fit:cover;display:block;background:#0b0e12;}
+.card img{width:100%;height:220px;object-fit:cover;display:block;background:#0E1A26;}
 .card .body{padding:.85rem 1rem 1rem;display:flex;flex-direction:column;gap:.2rem;}
 .vname{margin:0;font-size:1.02rem;line-height:1.3;}
-.vname a{color:#e8eaed;}
-.price{margin:.15rem 0 0;font-size:1.3rem;font-weight:700;color:#ffd479;}
-.meta{margin:.1rem 0 .5rem;color:#9aa4b2;font-size:.92rem;}
+.vname a{color:#F1F6FB;}
+.price{margin:.15rem 0 0;font-size:1.3rem;font-weight:700;color:#F2A93B;}
+.meta{margin:.1rem 0 .5rem;color:#B4C4D4;font-size:.92rem;}
 .nophoto{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;
-         background:#0b0e12;color:#5b636d;font-size:.9rem;}
+         background:#0E1A26;color:#B4C4D4;font-size:.9rem;}
 .crumbs{margin:1rem 0 0;font-size:.95rem;}
 .vehicle-head h1{margin:.2rem 0 .3rem;font-size:1.55rem;line-height:1.2;}
-.sub{margin:.2rem 0 1rem;color:#9aa4b2;}
+.sub{margin:.2rem 0 1rem;color:#B4C4D4;}
 .gallery{display:grid;gap:.7rem;grid-template-columns:1fr;margin:1rem 0;}
 @media (min-width:700px){.gallery{grid-template-columns:repeat(2,1fr);}}
 .gallery figure{margin:0;}
 .gallery img{width:100%;height:260px;object-fit:cover;display:block;
-             border-radius:10px;background:#0b0e12;border:1px solid #232a33;}
-.gallery figcaption{color:#8b949e;font-size:.8rem;margin-top:.25rem;}
-.panel{background:#151a20;border:1px solid #232a33;border-radius:12px;padding:1rem;margin:1rem 0;}
+             border-radius:10px;background:#0E1A26;border:1px solid #2A4560;}
+.gallery figcaption{color:#B4C4D4;font-size:.8rem;margin-top:.25rem;}
+.panel{background:#16293D;border:1px solid #2A4560;border-radius:12px;padding:1rem;margin:1rem 0;}
 table.spec{width:100%;border-collapse:collapse;}
-table.spec th,table.spec td{padding:.55rem .6rem;border-bottom:1px solid #232a33;
+table.spec th,table.spec td{padding:.55rem .6rem;border-bottom:1px solid #2A4560;
                             text-align:left;vertical-align:top;}
-table.spec th{width:42%;color:#9aa4b2;font-weight:600;}
+table.spec th{width:42%;color:#B4C4D4;font-weight:600;}
 table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:none;}
 ul.features{margin:.4rem 0 0;padding-left:1.1rem;columns:1;}
 @media (min-width:700px){ul.features{columns:2;column-gap:2rem;}}
 ul.features li{margin-bottom:.3rem;break-inside:avoid;}
-.contact{background:#151a20;border:1px solid #232a33;border-radius:12px;padding:1rem;}
+.contact{background:#16293D;border:1px solid #2A4560;border-radius:12px;padding:1rem;}
 .contact p{margin:.3rem 0;}
-footer{border-top:1px solid #232a33;margin-top:2.5rem;padding:1.5rem 0;color:#8b949e;font-size:.88rem;}
+footer{border-top:1px solid #2A4560;margin-top:2.5rem;padding:1.5rem 0;color:#B4C4D4;font-size:.88rem;}
 footer p{margin:.25rem 0;}
 """
 
@@ -412,7 +413,7 @@ def build_head(dealer, title, description, canonical, og_image, ld_block=""):
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        '<meta name="theme-color" content="#0d1014">',
+        '<meta name="theme-color" content="#0E1A26">',
         "<title>" + esc(title) + "</title>",
         '<meta name="description" content="' + esc(description) + '">',
         '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
@@ -472,6 +473,9 @@ def build_header_block(dealer, home_prefix):
     else:
         lines.append('<p class="eyebrow">Used car inventory</p>')
     lines.append("<h1>" + esc(dealer_name) + "</h1>")
+    tagline = clean(dealer.get("tagline"))
+    if tagline:
+        lines.append('<p class="tagline">' + esc(tagline) + "</p>")
     if blurb:
         lines.append('<p class="blurb">' + esc(blurb) + "</p>")
     lines.append('<ul class="facts">')
@@ -905,11 +909,11 @@ PLACEHOLDER_TEMPLATE = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" '
     'role="img" aria-label="Photo coming soon">\n'
-    '  <rect width="800" height="600" fill="#151a20"/>\n'
-    '  <rect x="12" y="12" width="776" height="576" fill="none" stroke="#232a33" stroke-width="2"/>\n'
-    '  <text x="400" y="290" fill="#8b949e" font-family="sans-serif" font-size="42" '
+    '  <rect width="800" height="600" fill="#16293D"/>\n'
+    '  <rect x="12" y="12" width="776" height="576" fill="none" stroke="#2A4560" stroke-width="2"/>\n'
+    '  <text x="400" y="290" fill="#B4C4D4" font-family="sans-serif" font-size="42" '
     'text-anchor="middle">Photo coming soon</text>\n'
-    '  <text x="400" y="348" fill="#5b636d" font-family="sans-serif" font-size="26" '
+    '  <text x="400" y="348" fill="#B4C4D4" font-family="sans-serif" font-size="26" '
     'text-anchor="middle">{dealer}</text>\n'
     "</svg>\n"
 )
