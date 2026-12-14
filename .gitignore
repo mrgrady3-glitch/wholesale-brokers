@@ -1,0 +1,13 @@
+# Build artifacts and local-only files
+__pycache__/
+*.pyc
+*.rejected
+
+# Drafts and working data that should not be public:
+# features_draft/trim_specs_draft contain unverified model output, and
+# final_features.json carries "verify_in_person" notes meant for the owner,
+# not for buyers. The published site/ already has the approved text baked in.
+data/features_draft.json
+data/trim_specs_draft.json
+data/vin_data.json
+data/final_features.json
