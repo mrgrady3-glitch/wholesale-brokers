@@ -62,9 +62,16 @@ h2{font-size:1.2rem;margin:1.75rem 0 .6rem;}
 @media (min-width:700px){.gallery{grid-template-columns:repeat(2,1fr);}}
 .gallery figure{margin:0;}
 .gallery img{width:100%;height:260px;object-fit:cover;display:block;
-             border-radius:10px;background:#0E1A26;border:1px solid #2A4560;}
+             border-radius:10px;background:#0E1A26;border:1px solid #2A4560;cursor:zoom-in;}
 .gallery figcaption{color:#B4C4D4;font-size:.8rem;margin-top:.25rem;}
 .panel{background:#16293D;border:1px solid #2A4560;border-radius:12px;padding:1rem;margin:1rem 0;}
+.panel.trust{border-color:#F2A93B;}
+.trust-list{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.5rem;}
+@media (min-width:700px){.trust-list{grid-template-columns:repeat(2,1fr);}}
+.trust-list li{padding-left:1.4rem;position:relative;}
+.trust-list li::before{content:"\2713";position:absolute;left:0;color:#F2A93B;font-weight:700;}
+#faq h3{margin:1.1rem 0 .3rem;font-size:1.02rem;color:#F1F6FB;}
+#faq p{margin:0 0 .2rem;color:#B4C4D4;}
 table.spec{width:100%;border-collapse:collapse;}
 table.spec th,table.spec td{padding:.55rem .6rem;border-bottom:1px solid #2A4560;
                             text-align:left;vertical-align:top;}
@@ -75,6 +82,13 @@ ul.features{margin:.4rem 0 0;padding-left:1.1rem;columns:1;}
 ul.features li{margin-bottom:.3rem;break-inside:avoid;}
 .contact{background:#16293D;border:1px solid #2A4560;border-radius:12px;padding:1rem;}
 .contact p{margin:.3rem 0;}
+.related .card img{height:180px;}
+.lightbox{position:fixed;inset:0;background:rgba(6,12,18,.92);display:none;
+          align-items:center;justify-content:center;z-index:50;padding:2rem;cursor:zoom-out;}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.6);}
+.lightbox .lb-close{position:absolute;top:1rem;right:1.2rem;background:none;border:none;
+                     color:#F1F6FB;font-size:2rem;line-height:1;cursor:pointer;padding:.2rem .6rem;}
 footer{border-top:1px solid #2A4560;margin-top:2.5rem;padding:1.5rem 0;color:#B4C4D4;font-size:.88rem;}
 footer p{margin:.25rem 0;}
 </style>
@@ -138,11 +152,11 @@ footer p{margin:.25rem 0;}
 <p class="eyebrow"><a href="../index.html">Wholesale Brokers Group &mdash; used cars</a></p>
 <h1>Wholesale Brokers Group</h1>
 <p class="tagline">Twenty-five years on US Highway 1</p>
-<p class="blurb">We&#x27;ve been selling used cars in Fort Pierce for more than 25 years, and we&#x27;re still at the same lot on S US 1. New inventory rolls in every week, so the cars on the lot change often, but the price range stays close to the same — about $4,995 to $11,900 — which keeps them priced for working families, not showrooms. Financing is available on every car, and Jack will walk you through the paperwork line by line. Come see the cars in person, kick the tires, and take one for a drive before you decide — call 772-460-9150, Mon–Sat 9am–6pm (Saturday until 4pm).</p>
+<p class="blurb">We&#x27;ve been selling used cars in Fort Pierce for more than 25 years, and we&#x27;re still at the same lot on S US 1. New inventory rolls in every week, so the cars on the lot change often, but the price range stays close to the same — about $4,995 to $11,900 — which keeps them priced for working families, not showrooms. Financing is available on every car, and Jack will walk you through the paperwork line by line. Come see the cars in person, kick the tires, and take one for a drive before you decide — call 772-460-9150, Mon–Fri 9am–6pm, Sat 9am–4pm, closed Sunday.</p>
 <ul class="facts">
 <li><strong>Phone:</strong> <a href="tel:7724609150">772-460-9150</a></li>
 <li><strong>Address:</strong> 3953 S US 1 Highway, Fort Pierce, FL, 34982 &mdash; <a href="https://www.google.com/maps/search/?api=1&amp;query=3953%20S%20US%201%20Highway%2C%20Fort%20Pierce%2C%20FL%2C%2034982" rel="noopener">directions</a></li>
-<li><strong>Hours:</strong> Mon-Sat 9am-6pm</li>
+<li><strong>Hours:</strong> Mon-Fri 9am-6pm, Sat 9am-4pm, Sun closed</li>
 </ul>
 <a class="btn" href="tel:7724609150">Call 772-460-9150</a>
 <a class="btn alt" href="https://www.google.com/maps/search/?api=1&amp;query=3953%20S%20US%201%20Highway%2C%20Fort%20Pierce%2C%20FL%2C%2034982" rel="noopener">Get directions</a>
@@ -209,19 +223,79 @@ footer p{margin:.25rem 0;}
 <h2>Description</h2>
 <p>Four-wheel drive 2017 Lincoln MKC Select with a 2.3L EcoBoost turbo, 6-speed automatic, leather seats and backup camera. Seats five, rides on 18-inch alloy wheels, $11,900. Financing available.</p>
 </section>
+<section class="related">
+<h2>Other vehicles on the lot</h2>
+<ul class="grid">
+<li class="card">
+<a href="../vehicle/wb-2005-hyundai-santa-fe.html" tabindex="-1" aria-hidden="true"><img src="../photos/2005-hyundai-santa-fe/01.jpg" alt="2005 Hyundai Santa Fe photo 1 of 8 at Wholesale Brokers Group, Fort Pierce, FL" loading="lazy" decoding="async" width="800" height="600"></a>
+<div class="body">
+<h3 class="vname"><a href="../vehicle/wb-2005-hyundai-santa-fe.html">2005 Hyundai Santa Fe</a></h3>
+<p class="price">$4,995</p>
+<p class="meta">95,000 miles | SUV | Burgundy</p>
+<p style="margin:.5rem 0 0"><a class="btn" href="../vehicle/wb-2005-hyundai-santa-fe.html">View photos &amp; details</a></p>
+</div>
+</li>
+<li class="card">
+<a href="../vehicle/wb-2009-toyota-highlander.html" tabindex="-1" aria-hidden="true"><img src="../photos/2009-toyota-highlander/01.jpg" alt="2009 Toyota Highlander Base photo 1 of 7 at Wholesale Brokers Group, Fort Pierce, FL" loading="lazy" decoding="async" width="800" height="600"></a>
+<div class="body">
+<h3 class="vname"><a href="../vehicle/wb-2009-toyota-highlander.html">2009 Toyota Highlander Base</a></h3>
+<p class="price">$5,995</p>
+<p class="meta">222,000 miles | SUV | Silver</p>
+<p style="margin:.5rem 0 0"><a class="btn" href="../vehicle/wb-2009-toyota-highlander.html">View photos &amp; details</a></p>
+</div>
+</li>
+<li class="card">
+<a href="../vehicle/wb-2011-cadillac-srx.html" tabindex="-1" aria-hidden="true"><img src="../photos/2011-cadillac-srx-luxury/01.jpg" alt="2011 Cadillac SRX Luxury photo 1 of 8 at Wholesale Brokers Group, Fort Pierce, FL" loading="lazy" decoding="async" width="800" height="600"></a>
+<div class="body">
+<h3 class="vname"><a href="../vehicle/wb-2011-cadillac-srx.html">2011 Cadillac SRX Luxury</a></h3>
+<p class="price">$5,995</p>
+<p class="meta">131,000 miles | SUV | Silver</p>
+<p style="margin:.5rem 0 0"><a class="btn" href="../vehicle/wb-2011-cadillac-srx.html">View photos &amp; details</a></p>
+</div>
+</li>
+</ul>
+</section>
 <section class="contact" id="contact">
 <h2>Buy this vehicle &mdash; contact Wholesale Brokers Group</h2>
 <p>Salesperson: <strong>Jack</strong></p>
 <p>Phone: <a href="tel:7724609150">772-460-9150</a></p>
 <p>Address: 3953 S US 1 Highway, Fort Pierce, FL, 34982 &mdash; <a href="https://www.google.com/maps/search/?api=1&amp;query=3953%20S%20US%201%20Highway%2C%20Fort%20Pierce%2C%20FL%2C%2034982" rel="noopener">Get Google Maps directions</a></p>
-<p>Hours: Mon-Sat 9am-6pm</p>
+<p>Hours: Mon-Fri 9am-6pm, Sat 9am-4pm, Sun closed</p>
 <p><a class="btn" href="tel:772-460-9150">Call now</a></p>
 </section>
 </main>
 <footer class="wrap">
 <p><strong>Wholesale Brokers Group</strong> &mdash; 3953 S US 1 Highway, Fort Pierce, FL, 34982</p>
-<p>Hours: Mon-Sat 9am-6pm</p>
+<p>Hours: Mon-Fri 9am-6pm, Sat 9am-4pm, Sun closed</p>
 <p>Generated 2026-12-18. All vehicles sold as-is, where-is.</p>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo">
+<button class="lb-close" id="lightbox-close" aria-label="Close enlarged photo">&times;</button>
+<img id="lightbox-img" src="" alt="">
+</div>
+<script>
+(function(){
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  if (!lb || !lbImg) return;
+  function open(src, alt){
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lb.classList.add('open');
+  }
+  function close(){
+    lb.classList.remove('open');
+    lbImg.src = '';
+  }
+  document.querySelectorAll('.gallery img').forEach(function(img){
+    img.addEventListener('click', function(){ open(img.currentSrc || img.src, img.alt); });
+  });
+  document.getElementById('lightbox-close').addEventListener('click', close);
+  lb.addEventListener('click', function(ev){ if (ev.target === lb) close(); });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') close(); });
+})();
+</script>
+
 </body>
 </html>

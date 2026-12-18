@@ -62,9 +62,16 @@ h2{font-size:1.2rem;margin:1.75rem 0 .6rem;}
 @media (min-width:700px){.gallery{grid-template-columns:repeat(2,1fr);}}
 .gallery figure{margin:0;}
 .gallery img{width:100%;height:260px;object-fit:cover;display:block;
-             border-radius:10px;background:#0E1A26;border:1px solid #2A4560;}
+             border-radius:10px;background:#0E1A26;border:1px solid #2A4560;cursor:zoom-in;}
 .gallery figcaption{color:#B4C4D4;font-size:.8rem;margin-top:.25rem;}
 .panel{background:#16293D;border:1px solid #2A4560;border-radius:12px;padding:1rem;margin:1rem 0;}
+.panel.trust{border-color:#F2A93B;}
+.trust-list{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.5rem;}
+@media (min-width:700px){.trust-list{grid-template-columns:repeat(2,1fr);}}
+.trust-list li{padding-left:1.4rem;position:relative;}
+.trust-list li::before{content:"\2713";position:absolute;left:0;color:#F2A93B;font-weight:700;}
+#faq h3{margin:1.1rem 0 .3rem;font-size:1.02rem;color:#F1F6FB;}
+#faq p{margin:0 0 .2rem;color:#B4C4D4;}
 table.spec{width:100%;border-collapse:collapse;}
 table.spec th,table.spec td{padding:.55rem .6rem;border-bottom:1px solid #2A4560;
                             text-align:left;vertical-align:top;}
@@ -75,6 +82,13 @@ ul.features{margin:.4rem 0 0;padding-left:1.1rem;columns:1;}
 ul.features li{margin-bottom:.3rem;break-inside:avoid;}
 .contact{background:#16293D;border:1px solid #2A4560;border-radius:12px;padding:1rem;}
 .contact p{margin:.3rem 0;}
+.related .card img{height:180px;}
+.lightbox{position:fixed;inset:0;background:rgba(6,12,18,.92);display:none;
+          align-items:center;justify-content:center;z-index:50;padding:2rem;cursor:zoom-out;}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.6);}
+.lightbox .lb-close{position:absolute;top:1rem;right:1.2rem;background:none;border:none;
+                     color:#F1F6FB;font-size:2rem;line-height:1;cursor:pointer;padding:.2rem .6rem;}
 footer{border-top:1px solid #2A4560;margin-top:2.5rem;padding:1.5rem 0;color:#B4C4D4;font-size:.88rem;}
 footer p{margin:.25rem 0;}
 </style>
@@ -93,7 +107,29 @@ footer p{margin:.25rem 0;}
     "postalCode": "34982",
     "addressCountry": "US"
   },
-  "openingHours": "Mon-Sat 9am-6pm",
+  "openingHours": "Mon-Fri 9am-6pm, Sat 9am-4pm, Sun closed",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "https://schema.org/Monday",
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "https://schema.org/Saturday"
+      ],
+      "opens": "09:00",
+      "closes": "16:00"
+    }
+  ],
   "telephone": "772-460-9150",
   "employee": {
     "@type": "Person",
@@ -104,6 +140,70 @@ footer p{margin:.25rem 0;}
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you offer financing, even with bad credit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, financing is available on all vehicles we sell. Call us at 772-460-9150 and ask for Jack about what you'd qualify for. We'll review your situation before you commit to anything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are your hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We're open Monday through Friday 9am to 6pm, Saturday 9am to 4pm, and closed Sunday. We're at 3953 S US 1 Highway in Fort Pierce."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are your prices negotiable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our vehicles are priced from $4,995 to $11,900, and you're welcome to talk with us about the price of any specific car. Give us a call at 772-460-9150 and ask for Jack."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see a car in person or take it for a test drive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, come by the lot at 3953 S US 1 Highway during our hours. We're happy for you to look the cars over and drive them. Call ahead at 772-460-9150 if you want a specific car ready when you arrive."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the cars come with a warranty?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our cars are sold as-is, with no warranty. We'd rather you know that plainly upfront than be surprised later, so please have your own mechanic inspect any vehicle before you buy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is an older, high-mileage used car a reasonable buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An older car can be a sensible choice if the price is right and you know what you're getting. We've been at this same location for 25 years and we'd rather build repeat customers than make one sale. Look at the specific car honestly, get it inspected, and decide whether the price and condition work for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often does your inventory change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "New inventory arrives weekly, so the cars on the lot today may be different next week. Call ahead or stop by to see what's currently available."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to inventory</a>
@@ -111,16 +211,26 @@ footer p{margin:.25rem 0;}
 <p class="eyebrow">Used car inventory</p>
 <h1>Wholesale Brokers Group</h1>
 <p class="tagline">Twenty-five years on US Highway 1</p>
-<p class="blurb">We&#x27;ve been selling used cars in Fort Pierce for more than 25 years, and we&#x27;re still at the same lot on S US 1. New inventory rolls in every week, so the cars on the lot change often, but the price range stays close to the same — about $4,995 to $11,900 — which keeps them priced for working families, not showrooms. Financing is available on every car, and Jack will walk you through the paperwork line by line. Come see the cars in person, kick the tires, and take one for a drive before you decide — call 772-460-9150, Mon–Sat 9am–6pm (Saturday until 4pm).</p>
+<p class="blurb">We&#x27;ve been selling used cars in Fort Pierce for more than 25 years, and we&#x27;re still at the same lot on S US 1. New inventory rolls in every week, so the cars on the lot change often, but the price range stays close to the same — about $4,995 to $11,900 — which keeps them priced for working families, not showrooms. Financing is available on every car, and Jack will walk you through the paperwork line by line. Come see the cars in person, kick the tires, and take one for a drive before you decide — call 772-460-9150, Mon–Fri 9am–6pm, Sat 9am–4pm, closed Sunday.</p>
 <ul class="facts">
 <li><strong>Phone:</strong> <a href="tel:7724609150">772-460-9150</a></li>
 <li><strong>Address:</strong> 3953 S US 1 Highway, Fort Pierce, FL, 34982 &mdash; <a href="https://www.google.com/maps/search/?api=1&amp;query=3953%20S%20US%201%20Highway%2C%20Fort%20Pierce%2C%20FL%2C%2034982" rel="noopener">directions</a></li>
-<li><strong>Hours:</strong> Mon-Sat 9am-6pm</li>
+<li><strong>Hours:</strong> Mon-Fri 9am-6pm, Sat 9am-4pm, Sun closed</li>
 </ul>
 <a class="btn" href="tel:7724609150">Call 772-460-9150</a>
 <a class="btn alt" href="https://www.google.com/maps/search/?api=1&amp;query=3953%20S%20US%201%20Highway%2C%20Fort%20Pierce%2C%20FL%2C%2034982" rel="noopener">Get directions</a>
 </div></header>
 <main id="main" class="wrap">
+<section class="panel trust">
+<h2>Twenty-Five Years of Local, In-Person Buying</h2>
+<ul class="trust-list">
+<li>25 years in business at our Fort Pierce, FL location.</li>
+<li>New inventory arrives every week.</li>
+<li>Visit us in person at 3953 S US 1 Highway.</li>
+<li>Ask for Jack, our named salesperson, at 772-460-9150.</li>
+<li>Financing available on every vehicle we sell.</li>
+</ul>
+</section>
 <h2>Used vehicle inventory (8 available)</h2>
 <ul class="grid">
 <li class="card">
@@ -196,10 +306,27 @@ footer p{margin:.25rem 0;}
 </div>
 </li>
 </ul>
+<section class="panel" id="faq">
+<h2>Frequently asked questions</h2>
+<h3>Do you offer financing, even with bad credit?</h3>
+<p>Yes, financing is available on all vehicles we sell. Call us at 772-460-9150 and ask for Jack about what you&#x27;d qualify for. We&#x27;ll review your situation before you commit to anything.</p>
+<h3>What are your hours?</h3>
+<p>We&#x27;re open Monday through Friday 9am to 6pm, Saturday 9am to 4pm, and closed Sunday. We&#x27;re at 3953 S US 1 Highway in Fort Pierce.</p>
+<h3>Are your prices negotiable?</h3>
+<p>Our vehicles are priced from $4,995 to $11,900, and you&#x27;re welcome to talk with us about the price of any specific car. Give us a call at 772-460-9150 and ask for Jack.</p>
+<h3>Can I see a car in person or take it for a test drive?</h3>
+<p>Yes, come by the lot at 3953 S US 1 Highway during our hours. We&#x27;re happy for you to look the cars over and drive them. Call ahead at 772-460-9150 if you want a specific car ready when you arrive.</p>
+<h3>Do the cars come with a warranty?</h3>
+<p>Our cars are sold as-is, with no warranty. We&#x27;d rather you know that plainly upfront than be surprised later, so please have your own mechanic inspect any vehicle before you buy.</p>
+<h3>Is an older, high-mileage used car a reasonable buy?</h3>
+<p>An older car can be a sensible choice if the price is right and you know what you&#x27;re getting. We&#x27;ve been at this same location for 25 years and we&#x27;d rather build repeat customers than make one sale. Look at the specific car honestly, get it inspected, and decide whether the price and condition work for you.</p>
+<h3>How often does your inventory change?</h3>
+<p>New inventory arrives weekly, so the cars on the lot today may be different next week. Call ahead or stop by to see what&#x27;s currently available.</p>
+</section>
 </main>
 <footer class="wrap">
 <p><strong>Wholesale Brokers Group</strong> &mdash; 3953 S US 1 Highway, Fort Pierce, FL, 34982</p>
-<p>Hours: Mon-Sat 9am-6pm</p>
+<p>Hours: Mon-Fri 9am-6pm, Sat 9am-4pm, Sun closed</p>
 <p>Generated 2026-12-18. All vehicles sold as-is, where-is.</p>
 </footer>
 </body>

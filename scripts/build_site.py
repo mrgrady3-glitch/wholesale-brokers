@@ -333,6 +333,31 @@ def opening_hours_value(dealer):
     return clean(hours) or "By appointment"
 
 
+def opening_hours_spec(dealer):
+    """Structured openingHoursSpecification for schema.org, preferred over the
+    flat 'openingHours' string because Google can only reliably render an
+    'Open now' badge and per-day hours from the structured form."""
+    spec = dealer.get("hours_spec")
+    if not isinstance(spec, list) or not spec:
+        return None
+    out = []
+    for entry in spec:
+        if not isinstance(entry, dict):
+            continue
+        days = entry.get("days")
+        opens = clean(entry.get("opens"))
+        closes = clean(entry.get("closes"))
+        if not days or not opens or not closes:
+            continue
+        out.append({
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["https://schema.org/" + d for d in days],
+            "opens": opens,
+            "closes": closes,
+        })
+    return out or None
+
+
 def phone_text(dealer):
     return clean(dealer.get("phone"))
 
@@ -387,9 +412,16 @@ h2{font-size:1.2rem;margin:1.75rem 0 .6rem;}
 @media (min-width:700px){.gallery{grid-template-columns:repeat(2,1fr);}}
 .gallery figure{margin:0;}
 .gallery img{width:100%;height:260px;object-fit:cover;display:block;
-             border-radius:10px;background:#0E1A26;border:1px solid #2A4560;}
+             border-radius:10px;background:#0E1A26;border:1px solid #2A4560;cursor:zoom-in;}
 .gallery figcaption{color:#B4C4D4;font-size:.8rem;margin-top:.25rem;}
 .panel{background:#16293D;border:1px solid #2A4560;border-radius:12px;padding:1rem;margin:1rem 0;}
+.panel.trust{border-color:#F2A93B;}
+.trust-list{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.5rem;}
+@media (min-width:700px){.trust-list{grid-template-columns:repeat(2,1fr);}}
+.trust-list li{padding-left:1.4rem;position:relative;}
+.trust-list li::before{content:"\\2713";position:absolute;left:0;color:#F2A93B;font-weight:700;}
+#faq h3{margin:1.1rem 0 .3rem;font-size:1.02rem;color:#F1F6FB;}
+#faq p{margin:0 0 .2rem;color:#B4C4D4;}
 table.spec{width:100%;border-collapse:collapse;}
 table.spec th,table.spec td{padding:.55rem .6rem;border-bottom:1px solid #2A4560;
                             text-align:left;vertical-align:top;}
@@ -400,8 +432,44 @@ ul.features{margin:.4rem 0 0;padding-left:1.1rem;columns:1;}
 ul.features li{margin-bottom:.3rem;break-inside:avoid;}
 .contact{background:#16293D;border:1px solid #2A4560;border-radius:12px;padding:1rem;}
 .contact p{margin:.3rem 0;}
+.related .card img{height:180px;}
+.lightbox{position:fixed;inset:0;background:rgba(6,12,18,.92);display:none;
+          align-items:center;justify-content:center;z-index:50;padding:2rem;cursor:zoom-out;}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.6);}
+.lightbox .lb-close{position:absolute;top:1rem;right:1.2rem;background:none;border:none;
+                     color:#F1F6FB;font-size:2rem;line-height:1;cursor:pointer;padding:.2rem .6rem;}
 footer{border-top:1px solid #2A4560;margin-top:2.5rem;padding:1.5rem 0;color:#B4C4D4;font-size:.88rem;}
 footer p{margin:.25rem 0;}
+"""
+
+LIGHTBOX_SCRIPT = """
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo">
+<button class="lb-close" id="lightbox-close" aria-label="Close enlarged photo">&times;</button>
+<img id="lightbox-img" src="" alt="">
+</div>
+<script>
+(function(){
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  if (!lb || !lbImg) return;
+  function open(src, alt){
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lb.classList.add('open');
+  }
+  function close(){
+    lb.classList.remove('open');
+    lbImg.src = '';
+  }
+  document.querySelectorAll('.gallery img').forEach(function(img){
+    img.addEventListener('click', function(){ open(img.currentSrc || img.src, img.alt); });
+  });
+  document.getElementById('lightbox-close').addEventListener('click', close);
+  lb.addEventListener('click', function(ev){ if (ev.target === lb) close(); });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') close(); });
+})();
+</script>
 """
 
 
@@ -582,6 +650,9 @@ def dealer_ld(dealer, canonical, image):
         "address": postal_address_obj(dealer),
         "openingHours": opening_hours_value(dealer),
     }
+    spec = opening_hours_spec(dealer)
+    if spec:
+        obj["openingHoursSpecification"] = spec
     phone = phone_text(dealer)
     if phone:
         obj["telephone"] = phone
@@ -590,6 +661,30 @@ def dealer_ld(dealer, canonical, image):
         obj["employee"] = {"@type": "Person", "name": salesperson}
     if image:
         obj["image"] = [image]
+    return json_ld_script(obj)
+
+
+def faq_ld(faq_items):
+    """FAQPage structured data - lets Google show FAQ entries directly in
+    search results as an expandable rich snippet."""
+    if not faq_items:
+        return ""
+    entities = []
+    for item in faq_items:
+        if not isinstance(item, dict):
+            continue
+        q = clean(item.get("q"))
+        a = clean(item.get("a"))
+        if not q or not a:
+            continue
+        entities.append({
+            "@type": "Question",
+            "name": q,
+            "acceptedAnswer": {"@type": "Answer", "text": a},
+        })
+    if not entities:
+        return ""
+    obj = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entities}
     return json_ld_script(obj)
 
 
@@ -674,20 +769,54 @@ def build_index_page(dealer, vehicles, placeholder_url):
         description = truncate(" ".join(desc_bits), 165)
 
     ld = dealer_ld(dealer, canonical, first_image_url)
+    faq_items = dealer.get("faq")
+    faq_schema = faq_ld(faq_items) if isinstance(faq_items, list) else ""
+    if faq_schema:
+        ld = ld + "\n" + faq_schema
+
     out = [
         build_head(dealer, dealer_name + " | Used Cars in " + place, description,
                    canonical, first_image_url, ld),
         "<body>",
         build_header_block(dealer, ""),
         '<main id="main" class="wrap">',
-        "<h2>Used vehicle inventory (" + str(len(vehicles)) + " available)</h2>",
     ]
+
+    trust_headline = clean(dealer.get("trust_headline"))
+    trust_bullets = dealer.get("trust_bullets")
+    if trust_headline and isinstance(trust_bullets, list) and trust_bullets:
+        out.append('<section class="panel trust">')
+        out.append("<h2>" + esc(trust_headline) + "</h2>")
+        out.append('<ul class="trust-list">')
+        for bullet in trust_bullets:
+            bullet = clean(bullet)
+            if bullet:
+                out.append("<li>" + esc(bullet) + "</li>")
+        out.append("</ul>")
+        out.append("</section>")
+
+    out.append("<h2>Used vehicle inventory (" + str(len(vehicles)) + " available)</h2>")
     if not vehicles:
         out.append('<p class="muted">Inventory is being updated. Please call for availability.</p>')
     out.append('<ul class="grid">')
     for vehicle in vehicles:
         out.append(render_vehicle_card(vehicle, dealer))
     out.append("</ul>")
+
+    if isinstance(faq_items, list) and faq_items:
+        out.append('<section class="panel" id="faq">')
+        out.append("<h2>Frequently asked questions</h2>")
+        for item in faq_items:
+            if not isinstance(item, dict):
+                continue
+            q = clean(item.get("q"))
+            a = clean(item.get("a"))
+            if not q or not a:
+                continue
+            out.append("<h3>" + esc(q) + "</h3>")
+            out.append("<p>" + esc(a) + "</p>")
+        out.append("</section>")
+
     out.append("</main>")
     out.append(build_footer(dealer))
     out.append("</body>")
@@ -695,13 +824,13 @@ def build_index_page(dealer, vehicles, placeholder_url):
     return "\n".join(out)
 
 
-def render_vehicle_card(vehicle, dealer):
+def render_vehicle_card(vehicle, dealer, prefix=""):
     data = vehicle["data"]
     city = clean(dealer.get("city"))
     state = clean(dealer.get("state"))
     place = city + ", " + state if city and state else ""
     slug = vehicle["slug"]
-    link = "vehicle/" + slug + ".html"
+    link = prefix + "vehicle/" + slug + ".html"
     odometer = miles(data.get("mileage"))
     meta_bits = []
     if odometer:
@@ -715,7 +844,7 @@ def render_vehicle_card(vehicle, dealer):
 
     lines = ['<li class="card">']
     if vehicle["photos"]:
-        rel = relative_photo(vehicle["photos"][0], "")
+        rel = relative_photo(vehicle["photos"][0], prefix)
         alt = (
             vehicle["name"]
             + " photo 1 of "
@@ -752,7 +881,7 @@ def render_vehicle_card(vehicle, dealer):
     return "\n".join(lines)
 
 
-def build_vehicle_page(vehicle, dealer, placeholder_url):
+def build_vehicle_page(vehicle, dealer, placeholder_url, all_vehicles=None):
     data = vehicle["data"]
     dealer_name = clean(dealer.get("name")) or "Used Car Dealership"
     city = clean(dealer.get("city"))
@@ -875,9 +1004,22 @@ def build_vehicle_page(vehicle, dealer, placeholder_url):
             out.append("<p>" + esc(paragraph) + "</p>")
         out.append("</section>")
 
+    if all_vehicles:
+        related = [v for v in all_vehicles if v["slug"] != slug][:3]
+        if related:
+            out.append('<section class="related">')
+            out.append("<h2>Other vehicles on the lot</h2>")
+            out.append('<ul class="grid">')
+            for rv in related:
+                out.append(render_vehicle_card(rv, dealer, prefix="../"))
+            out.append("</ul>")
+            out.append("</section>")
+
     out.append(contact_block_html(dealer))
     out.append("</main>")
     out.append(build_footer(dealer))
+    if vehicle["photos"]:
+        out.append(LIGHTBOX_SCRIPT)
     out.append("</body>")
     out.append("</html>")
     return "\n".join(out)
@@ -995,7 +1137,7 @@ def main():
     sitemap_entries = [(BASE_URL + "/", "daily", "1.0")]
 
     for vehicle in vehicles:
-        page = build_vehicle_page(vehicle, dealer, placeholder_url)
+        page = build_vehicle_page(vehicle, dealer, placeholder_url, all_vehicles=vehicles)
         write_text(site_vehicles / (vehicle["slug"] + ".html"), page)
         html_pages += 1
         sitemap_entries.append(
