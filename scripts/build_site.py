@@ -414,6 +414,7 @@ def build_head(dealer, title, description, canonical, og_image, ld_block=""):
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         '<meta name="theme-color" content="#0E1A26">',
+        '<meta name="google-site-verification" content="rz25MMuuNS0i7xakCNbos1RfxarJMqF5UcghBoDJLlE" />',
         "<title>" + esc(title) + "</title>",
         '<meta name="description" content="' + esc(description) + '">',
         '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
