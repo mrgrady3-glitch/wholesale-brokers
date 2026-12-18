@@ -59,11 +59,9 @@ Reply with ONLY this JSON: {{"meta_description": "..."}}
 Write 6 FAQ entries for this dealership's website AND matching Google
 Business Profile Q&A. These are the questions real used-car buyers in
 Fort Pierce actually ask. Cover at minimum: financing/bad credit, hours,
-whether prices are negotiable, how to see a car in person / test drive,
-warranty (if none exists, say so honestly - "sold as-is" is common for
-a lot this size and buyers want that stated plainly, not hidden), and
-what makes an older, high-mileage used car from a small independent lot
-a reasonable buy (longevity/trust angle, not hype).
+whether prices are negotiable, how to see a car in person / test drive, and what makes an older, high-mileage used car from a small independent lot a reasonable buy (longevity/trust angle, not hype).
+
+USER CORRECTION (applies to this page): Do not generate any FAQ or copy about warranties or coverage of any kind — no "warranty" question, no "sold as-is" / "no warranty" statement, and no advice urging the buyer to have their own mechanic inspect the vehicle before purchase. The warranty topic is removed entirely from the FAQ; do not replace it with a differently worded warranty or inspection note, and do not mention warranties anywhere on this sales page. Leave all other FAQ topics as they are.
 
 Each answer: 2-3 short sentences, plain language, no unprovable claims.
 
