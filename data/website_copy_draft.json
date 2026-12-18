@@ -1,7 +1,4 @@
 {
- "meta": {
-  "meta_description": "Wholesale Brokers Group, a used car dealer in Fort Pierce, FL. 8 used vehicles from $4,995 to $11,900. Financing available on all vehicles. Call 772-460-9150."
- },
  "faq": {
   "faq": [
    {
@@ -10,7 +7,7 @@
    },
    {
     "q": "What are your hours?",
-    "a": "We're open Monday through Saturday, 9am to 6pm. We're at 3953 S US 1 Highway in Fort Pierce, so it's easy to reach on your way through town."
+    "a": "We're open Monday through Friday 9am to 6pm, Saturday 9am to 4pm, and closed Sunday. We're at 3953 S US 1 Highway in Fort Pierce."
    },
    {
     "q": "Are your prices negotiable?",
@@ -18,7 +15,11 @@
    },
    {
     "q": "Can I see a car in person or take it for a test drive?",
-    "a": "Yes, come by the lot at 3953 S US 1 Highway during our hours, Monday through Saturday 9am to 6pm. We have 8 vehicles in stock right now, and we're happy for you to look them over and drive them. Call ahead at 772-460-9150 if you want a specific car ready when you arrive."
+    "a": "Yes, come by the lot at 3953 S US 1 Highway during our hours. We're happy for you to look the cars over and drive them. Call ahead at 772-460-9150 if you want a specific car ready when you arrive."
+   },
+   {
+    "q": "Does anyone check the cars on your lot?",
+    "a": "Yes, we have a mechanic who checks every car on the lot to help make sure it runs properly and can give you reliable transportation. You're still welcome to look a car over yourself and take it for a test drive — call 772-460-9150 and ask for Jack."
    },
    {
     "q": "Do the cars come with a warranty?",
@@ -26,17 +27,23 @@
    },
    {
     "q": "Is an older, high-mileage used car a reasonable buy?",
-    "a": "An older car can be a sensible choice if the price is right and you know what you're getting. We've been at this same location for 25 years and we're a small lot with just 8 vehicles, so we'd rather build repeat customers than make one sale. Look at the specific car honestly, get it inspected, and decide whether the price and condition work for you."
+    "a": "An older, high-mileage car can be a sensible choice, especially when the price fits your budget. Our mechanic checks every car on the lot to help make sure it runs properly and gives you reliable transportation. We've been at this same location for 25 years and we'd rather build repeat customers than make one sale. Come look at the specific car, take it for a test drive, and decide for yourself whether the price and condition work for you. Call 772-460-9150 and ask for Jack, or stop by 3953 S US 1 Highway during our hours."
+   },
+   {
+    "q": "How often does your inventory change?",
+    "a": "New inventory arrives weekly, so the cars on the lot today may be different next week. Call ahead or stop by to see what's currently available."
    }
   ]
  },
  "trust": {
   "trust_headline": "Twenty-Five Years of Local, In-Person Buying",
   "trust_bullets": [
+   "Our mechanic checks that every car on the lot runs and is reliable.",
    "25 years in business at our Fort Pierce, FL location.",
-   "Visit us in person at 3953 S US 1 Highway, Mon-Sat 9am-6pm.",
+   "New inventory arrives every week.",
+   "Visit us in person at 3953 S US 1 Highway.",
    "Ask for Jack, our named salesperson, at 772-460-9150.",
-   "Financing available on all vehicles we sell."
+   "Financing available on every vehicle we sell."
   ]
  }
 }
