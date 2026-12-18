@@ -663,11 +663,14 @@ def build_index_page(dealer, vehicles, placeholder_url):
     )
 
     place = city + ", " + state if city and state else "your area"
-    desc_bits = [truncate(blurb, 110) if blurb else "Quality used cars.",
-                 "Shop " + str(len(vehicles)) + " used vehicles in " + place + " at " + dealer_name + "."]
-    if phone:
-        desc_bits.append("Call " + phone + ".")
-    description = truncate(" ".join(desc_bits), 165)
+    if blurb:
+        description = truncate(blurb, 165)
+    else:
+        desc_bits = ["Shop " + str(len(vehicles)) + " used vehicles in " + place +
+                     " at " + dealer_name + "."]
+        if phone:
+            desc_bits.append("Call " + phone + ".")
+        description = truncate(" ".join(desc_bits), 165)
 
     ld = dealer_ld(dealer, canonical, first_image_url)
     out = [
