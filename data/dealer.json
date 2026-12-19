@@ -1,72 +1,73 @@
 {
- "name": "Wholesale Brokers Group",
- "salesperson": "Jack",
- "phone": "772-460-9150",
- "address": "3953 S US 1 Highway",
- "city": "Fort Pierce",
- "state": "FL",
- "zip": "34982",
- "hours": "Mon-Fri 9am-6pm, Sat 9am-4pm, Sun closed",
- "hours_spec": [
-  {
-   "days": [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday"
-   ],
-   "opens": "09:00",
-   "closes": "18:00"
-  },
-  {
-   "days": [
-    "Saturday"
-   ],
-   "opens": "09:00",
-   "closes": "16:00"
-  }
- ],
- "blurb": "We've been selling used cars in Fort Pierce for more than 25 years, and we're still at the same lot on S US 1. Our mechanic checks every car on the lot, which helps make sure it runs properly and gives you reliable transportation. New inventory rolls in every week, so the cars on the lot change often, but the price range stays close to the same \u2014 about $4,995 to $11,900 \u2014 which keeps them priced for working families, not showrooms. Financing is available on every car, and Jack will walk you through the paperwork line by line. Come see the cars in person, kick the tires, and take one for a drive before you decide \u2014 call 772-460-9150, Mon\u2013Fri 9am\u20136pm, Sat 9am\u20134pm, closed Sunday.",
- "tagline": "Twenty-five years on US Highway 1",
- "years_in_business": 25,
- "faq": [
-  {
-   "q": "Do you offer financing, even with bad credit?",
-   "a": "Yes, financing is available on all vehicles we sell. Call us at 772-460-9150 and ask for Jack about what you'd qualify for. We'll review your situation before you commit to anything."
-  },
-  {
-   "q": "What are your hours?",
-   "a": "We're open Monday through Friday 9am to 6pm, Saturday 9am to 4pm, and closed Sunday. We're at 3953 S US 1 Highway in Fort Pierce."
-  },
-  {
-   "q": "Are your prices negotiable?",
-   "a": "Our vehicles are priced from $4,995 to $11,900, and you're welcome to talk with us about the price of any specific car. Give us a call at 772-460-9150 and ask for Jack."
-  },
-  {
-   "q": "Can I see a car in person or take it for a test drive?",
-   "a": "Yes, come by the lot at 3953 S US 1 Highway during our hours. We're happy for you to look the cars over and drive them. Call ahead at 772-460-9150 if you want a specific car ready when you arrive."
-  },
-  {
-   "q": "Does anyone check the cars on your lot?",
-   "a": "Yes, we have a mechanic who checks every car on the lot to help make sure it runs properly and can give you reliable transportation. You're still welcome to look a car over yourself and take it for a test drive \u2014 call 772-460-9150 and ask for Jack."
-  },
-  {
-   "q": "Is an older, high-mileage used car a reasonable buy?",
-   "a": "An older, high-mileage car can be a sensible choice, especially when the price fits your budget. Our mechanic checks every car on the lot to help make sure it runs properly and gives you reliable transportation. We've been at this same location for 25 years and we'd rather build repeat customers than make one sale. Come look at the specific car, take it for a test drive, and decide for yourself whether the price and condition work for you. Call 772-460-9150 and ask for Jack, or stop by 3953 S US 1 Highway during our hours."
-  },
-  {
-   "q": "How often does your inventory change?",
-   "a": "New inventory arrives weekly, so the cars on the lot today may be different next week. Call ahead or stop by to see what's currently available."
-  }
- ],
- "trust_headline": "Twenty-Five Years of Local, In-Person Buying",
- "trust_bullets": [
-  "Our mechanic checks that every car on the lot runs and is reliable.",
-  "25 years in business at our Fort Pierce, FL location.",
-  "New inventory arrives every week.",
-  "Visit us in person at 3953 S US 1 Highway.",
-  "Ask for Jack, our named salesperson, at 772-460-9150.",
-  "Financing available on every vehicle we sell."
- ]
+  "name": "Wholesale Brokers Group",
+  "salesperson": "Jack",
+  "phone": "772-460-9150",
+  "address": "3953 S US 1 Highway",
+  "city": "Fort Pierce",
+  "state": "FL",
+  "zip": "34982",
+  "hours": "Mon-Fri 9am-6pm, Sat 9am-4pm, Sun closed",
+  "hours_spec": [
+    {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "days": [
+        "Saturday"
+      ],
+      "opens": "09:00",
+      "closes": "16:00"
+    }
+  ],
+  "blurb": "We've been selling used cars in Fort Pierce for more than 25 years, and we're still at the same lot on S US 1. Our mechanic checks every car on the lot, which helps make sure it runs properly and gives you reliable transportation. New inventory rolls in every week, so the cars on the lot change often, but the price range stays close to the same — about $4,995 to $11,900 — which keeps them priced for working families, not showrooms. Financing is available on every car, and Jack will walk you through the paperwork line by line. Come see the cars in person, kick the tires, and take one for a drive before you decide — call 772-460-9150, Mon–Fri 9am–6pm, Sat 9am–4pm, closed Sunday.",
+  "tagline": "Twenty-five years on US Highway 1",
+  "years_in_business": 25,
+  "faq": [
+    {
+      "q": "Do you offer financing, even with bad credit?",
+      "a": "Yes, financing is available on all vehicles we sell. Call us at 772-460-9150 and ask for Jack about what you'd qualify for. We'll review your situation before you commit to anything."
+    },
+    {
+      "q": "What are your hours?",
+      "a": "We're open Monday through Friday 9am to 6pm, Saturday 9am to 4pm, and closed Sunday. We're at 3953 S US 1 Highway in Fort Pierce."
+    },
+    {
+      "q": "Are your prices negotiable?",
+      "a": "Our vehicles are priced from $4,995 to $11,900, and you're welcome to talk with us about the price of any specific car. Give us a call at 772-460-9150 and ask for Jack."
+    },
+    {
+      "q": "Can I see a car in person or take it for a test drive?",
+      "a": "Yes, come by the lot at 3953 S US 1 Highway during our hours. We're happy for you to look the cars over and drive them. Call ahead at 772-460-9150 if you want a specific car ready when you arrive."
+    },
+    {
+      "q": "Does anyone check the cars on your lot?",
+      "a": "Yes, we have a mechanic who checks every car on the lot to help make sure it runs properly and can give you reliable transportation. You're still welcome to look a car over yourself and take it for a test drive — call 772-460-9150 and ask for Jack."
+    },
+    {
+      "q": "Is an older, high-mileage used car a reasonable buy?",
+      "a": "An older, high-mileage car can be a sensible choice, especially when the price fits your budget. Our mechanic checks every car on the lot to help make sure it runs properly and gives you reliable transportation. We've been at this same location for 25 years and we'd rather build repeat customers than make one sale. Come look at the specific car, take it for a test drive, and decide for yourself whether the price and condition work for you. Call 772-460-9150 and ask for Jack, or stop by 3953 S US 1 Highway during our hours."
+    },
+    {
+      "q": "How often does your inventory change?",
+      "a": "New inventory arrives weekly, so the cars on the lot today may be different next week. Call ahead or stop by to see what's currently available."
+    }
+  ],
+  "trust_headline": "Twenty-Five Years of Local, In-Person Buying",
+  "trust_bullets": [
+    "Our mechanic checks that every car on the lot runs and is reliable.",
+    "25 years in business at our Fort Pierce, FL location.",
+    "New inventory arrives every week.",
+    "Visit us in person at 3953 S US 1 Highway.",
+    "Ask for Jack, our named salesperson, at 772-460-9150.",
+    "Financing available on every vehicle we sell."
+  ],
+  "meta_description": "Wholesale Brokers Group has used cars in Fort Pierce, FL from $4,995-$11,900, with financing available. 25 years in business. Call 772-460-9150 today."
 }

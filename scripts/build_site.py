@@ -774,7 +774,10 @@ def build_index_page(dealer, vehicles, placeholder_url):
     )
 
     place = city + ", " + state if city and state else "your area"
-    if blurb:
+    meta_desc = clean(dealer.get("meta_description"))
+    if meta_desc:
+        description = truncate(meta_desc, 165)
+    elif blurb:
         description = truncate(blurb, 165)
     else:
         desc_bits = ["Shop " + str(len(vehicles)) + " used vehicles in " + place +
