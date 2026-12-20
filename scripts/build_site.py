@@ -885,16 +885,19 @@ ul.features li{
 /* ============================================================
    Footer
    ============================================================ */
-footer{
+footer.wrap{
   margin-top:3.5rem;
-  padding:2rem 1rem 2.5rem;
+  margin-inline:0;
+  /* full-bleed dark band: the element itself spans the viewport width,
+     so nothing is painted outside its own box; content stays centered at 1200px */
+  max-width:none;
+  width:100%;
+  padding-block:2rem 2.5rem;
+  padding-inline:max(1rem, calc((100% - 1200px) / 2));
   background:#0b0e13;
   color:var(--silver);
   font-size:.875rem;
   line-height:1.4;
-  /* full-bleed dark band while keeping .wrap centering */
-  box-shadow:0 0 0 100vmax #0b0e13;
-  clip-path:inset(-100vmax -100vmax);
 }
 footer p{ margin:.3rem 0; }
 footer a{ color:var(--on-dark-accent); }
