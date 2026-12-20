@@ -263,7 +263,7 @@
    "Run-flat tires and wheel condition",
    "Accident and title history"
   ],
-  "_source_notes": "Feature list covers only items confirmed by the VIN decode, manufacturer spec sheets, or photos of this car. Alloy wheels are confirmed in multiple photos; fog lights appear in only one photo and were not listed. Bluetooth is not standard on this spec and is not confirmed on this vehicle, and there is no third row \u2014 this is a 4-seat coupe. Backup camera, cruise control, climate, and safety systems were not confirmed and should be checked before purchase."
+  "_source_notes": "Feature list covers only items confirmed by the VIN decode, manufacturer spec sheets, or photos of this car. Alloy wheels are confirmed in multiple photos; fog lights appear in only one photo and were not listed. Bluetooth is not standard on this spec and is not confirmed on this vehicle, and there is no third row — this is a 4-seat coupe. Backup camera, cruise control, climate, and safety systems were not confirmed and should be checked before purchase."
  },
  {
   "id": "wb-2017-lincoln-mkc",
@@ -354,5 +354,42 @@
    "Accident and service history"
   ],
   "_source_notes": "Leather seats, steering wheel controls, and wood trim were confirmed in multiple photos. Sunroof, alloy wheels, fog lights, power windows, and tinted glass appeared in only one photo each, so please confirm those on arrival. Feature items not confirmed for this specific car (climate control, cruise, transmission details, driver assists) are listed for in-person verification."
+ },
+ {
+  "id": "wb-2009-ford-e350",
+  "year": 2009,
+  "make": "Ford",
+  "model": "E-350",
+  "trim": "",
+  "body": "Passenger van",
+  "price": 11000,
+  "mileage": 117000,
+  "vin": "1FBNE31L79DA24629",
+  "engine": "5.4L 8-cylinder gasoline",
+  "transmission": "",
+  "exterior": "Burgundy/Maroon",
+  "interior": "Gray",
+  "fuel": "Gasoline",
+  "features": [
+   "5.4L 8-cylinder gasoline engine",
+   "Rear-wheel drive (4x2)",
+   "GVWR Class 2G (8,001-9,000 lb)",
+   "Newly installed rear roof-mounted A/C unit (roof condenser fan visible)",
+   "Multiple rows of bench seats",
+   "Black steel wheels"
+  ],
+  "photo_dir": "2009-ford-e350-passenger-van",
+  "description": "2009 Ford E-350 Econoline van with a 5.4L gasoline V8, rear-wheel drive, 117,000 miles and a newly installed rear roof-mounted A/C unit. Burgundy exterior, gray interior, multiple rows of bench seats, black steel wheels. Financing available.",
+  "_verify_in_person": [
+   "Seat material (vision model reported leather once and cloth once - unresolved)",
+   "Seating capacity",
+   "Transmission",
+   "Whether the A/C unit blows cold",
+   "Tow hitch presence and tow rating",
+   "Roof rack presence",
+   "Tinted windows",
+   "Trim level and options (not decoded from VIN)"
+  ],
+  "_source_notes": "VIN decoded by NHTSA vPIC (clean decode, check digit valid): 2009 Ford E-350 Econoline, 5.4L V8 gasoline, 4x2. Price, mileage and new rear roof A/C supplied by the lot. 21 photos IMG_9357-9378 (IMG_9366 not received). Vision-model reads (leather/cloth seats, roof rack, tow hitch, tinted windows) were contradictory or unconfirmed on review and are NOT published."
  }
 ]

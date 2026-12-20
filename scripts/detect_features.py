@@ -20,7 +20,7 @@ import urllib.request
 URL = "http://127.0.0.1:8081/v1/chat/completions"
 MODEL = "qwen4-35b-a3b-abliterated"
 ROOT = pathlib.Path("/home/john/wholesale-brokers")
-PHOTOS = ROOT / "site" / "photos"          # resized copies: faster, same content
+PHOTOS = ROOT / "docs" / "photos"          # resized copies: faster, same content
 OUT = ROOT / "data" / "features_draft.json"
 
 # Closed vocabulary. An open-ended prompt invents plausible-sounding options;
