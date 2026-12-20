@@ -955,6 +955,10 @@ def build_head(dealer, title, description, canonical, og_image, ld_block=""):
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         '<meta name="theme-color" content="#0b0e13">',
+        '<link rel="icon" href="' + BASE_URL + '/favicon.ico" sizes="any">',
+        '<link rel="icon" type="image/png" sizes="48x48" href="' + BASE_URL + '/favicon-48.png">',
+        '<link rel="icon" type="image/png" sizes="192x192" href="' + BASE_URL + '/icon-192.png">',
+        '<link rel="apple-touch-icon" href="' + BASE_URL + '/apple-touch-icon.png">',
         '<meta name="google-site-verification" content="rz25MMuuNS0i7xakCNbos1RfxarJMqF5UcghBoDJLlE" />',
         "<title>" + esc(title) + "</title>",
         '<meta name="description" content="' + esc(description) + '">',
@@ -1587,6 +1591,10 @@ def main():
         dealer=esc(clean(dealer.get("name")) or "Used car dealership")
     )
     write_text(SITE_DIR / "placeholder.svg", placeholder_svg)
+    icons_dir = DATA_DIR / "icons"
+    if icons_dir.is_dir():
+        for icon in icons_dir.iterdir():
+            shutil.copy2(icon, SITE_DIR / icon.name)
 
     vehicles = []
     photo_count = 0
