@@ -1537,6 +1537,45 @@ def build_robots():
     )
 
 
+def build_llms(dealer, vehicles):
+    """Plain-text summary for AI tools (llms.txt). Built from the same data as
+    the pages, so a sold car drops off here the moment the site is rebuilt."""
+    phone = phone_text(dealer)
+    lines = [
+        "# " + clean(dealer.get("name")),
+        "",
+        "> %s is a used car dealer at %s. It has been in business %s years. Call %s and ask for %s."
+        % (clean(dealer.get("name")), full_address(dealer),
+           clean(dealer.get("years_in_business")), phone, clean(dealer.get("salesperson"))),
+        "",
+        "- Hours: " + clean(dealer.get("hours")),
+        "- Phone: " + phone,
+        "- Address: " + full_address(dealer),
+        "- Financing is available",
+        "- All vehicles are sold as-is, where-is",
+        "",
+        "## Vehicles on the site now",
+        "",
+        "The lot changes often. Call to check that a vehicle is still there.",
+        "",
+    ]
+    for vehicle in vehicles:
+        data = vehicle["data"]
+        facts = [money(data.get("price"))]
+        if miles(data.get("mileage")):
+            facts.append(miles(data.get("mileage")) + " miles")
+        facts += [clean(data.get(k)) for k in ("body", "exterior") if clean(data.get(k))]
+        lines.append("- [%s](%s/vehicle/%s.html): %s" % (
+            vehicle["name"], BASE_URL, url_quote(vehicle["slug"]), ", ".join(facts)))
+    lines += ["", "## Common questions", ""]
+    for item in dealer.get("faq") or []:
+        question, answer = clean(item.get("question") or item.get("q")), clean(item.get("answer") or item.get("a"))
+        if question and answer:
+            lines += ["### " + question, "", answer, ""]
+    lines += ["## Links", "", "- [All vehicles](%s/): photos, prices and details" % BASE_URL]
+    return "\n".join(lines) + "\n"
+
+
 PLACEHOLDER_TEMPLATE = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" '
@@ -1636,6 +1675,7 @@ def main():
 
     write_text(SITE_DIR / "sitemap.xml", build_sitemap(sitemap_entries, today))
     write_text(SITE_DIR / "robots.txt", build_robots())
+    write_text(SITE_DIR / "llms.txt", build_llms(dealer, vehicles))
     # GitHub Pages reads docs/CNAME to know which custom domain to serve. The
     # build wipes docs/, so regenerate it from the configured site URL or the
     # domain is dropped on every rebuild and the site reverts to github.io.
